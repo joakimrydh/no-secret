@@ -1,0 +1,8 @@
+- id: no-secret
+  name: No secret
+  description: Search all files for secrets and passwords
+  entry: no-secret
+  language: python
+  types: [python]
+  stages: [pre-commit, pre-merge-commit, manual]
+  pass_filenames: false
