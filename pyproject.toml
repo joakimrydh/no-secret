@@ -1,0 +1,24 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools", "wheel"]
+
+[project]
+name = "no-secret"
+version = "0.0.1"
+description = "no-secret pre-commit hook"
+readme = "README.md"
+keywords = [
+    "pre-commit",
+    "secret",
+    "password",
+]
+license = { file = "LICENSE" }
+authors = [{ name = "Joakim Rydh"}]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+cli-command = "hooks.no_secret:main"
+
+[tool.setuptools.packages.find]
+namespaces = false
