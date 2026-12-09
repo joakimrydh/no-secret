@@ -18,7 +18,7 @@ requires-python = ">=3.8"
 dependencies = []
 
 [project.scripts]
-cli-command = "hooks.no_secret:main"
+no-secret = "hooks.no_secret:main"
 
 [tool.setuptools.packages.find]
 namespaces = false
