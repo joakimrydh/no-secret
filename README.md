@@ -29,3 +29,15 @@ repos:
 
 Install the hook with `pre-commit install` and trigger it to run on all files
 with `pre-commit run --all-files`
+
+## What is a secret
+
+The best guess is that a secret is defined or saved in a constant or variable in some way. Usually those variables are named so that one can tell that is it a password. Look for variables whose names contain `pass`, `password`, `pwd`, `secret`, `key` with any combination of upper & lower case.
+
+## This is not a secret!
+
+If the script finds something that you know is not a secret, end the line with a comment containing `not-a-secret`
+
+## Improvements
+
+It might be slow on large files, re-write in a quicker language.

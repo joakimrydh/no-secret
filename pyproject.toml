@@ -19,6 +19,3 @@ dependencies = []
 
 [project.scripts]
 no-secret = "hooks.no_secret:main"
-
-[tool.setuptools.packages.find]
-namespaces = false
