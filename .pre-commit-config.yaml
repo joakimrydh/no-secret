@@ -5,4 +5,6 @@ repos:
       name: Check files for secrets
       entry: no-secret
       language: python
-      files: .*
+      types: [file]
+      files: \.(c|cpp|ino|py)$
+      exclude: \.md$

@@ -5,3 +5,4 @@
   language: python
   types: [file]
   files: \.(c|cpp|ino|py)$
+  exclude: \.md$
