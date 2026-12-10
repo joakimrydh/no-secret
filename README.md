@@ -27,7 +27,7 @@ In your repo, add a file named `.pre-commit-config.yaml` with the contents
 ```yaml
 repos:
 -   repo: https://github.com/joakimrydh/no-secret
-    rev: v0.0.1
+    rev: v0.0.2
     hooks:
     -   id: no-secret
         name: Check files for secrets
