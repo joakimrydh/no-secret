@@ -7,10 +7,9 @@ import re
 from typing import Sequence
 
 SECRETS_REGEX = re.compile(
-    r"(pass|password|pwd|secret|key)\s*?=?\s*?[\"'].+?[\"']\s*[#|//]?(?!.*not-a-secret.*)",
+    r".*(pass|password|pwd)\s*=?\s*[\"'].+[\"'](?!\s*(?#|//).*not-a-secret.*)",
     flags=re.IGNORECASE
 )
-password = "password123"
 
 def has_secret(filename: str) -> bool:
     """Checks file for secrets or passwords - ish"""
@@ -21,7 +20,7 @@ def has_secret(filename: str) -> bool:
     secret_found = False
     for i, line in enumerate(lines, start = 1):
         if (m := SECRETS_REGEX.search(line)) is not None:
-            print(f'Possible secret ({m.group(0)}) found in {filename}:{i}')
+            print(f'{filename}:{i}: Possible secret: {m.group(0)}')
             secret_found = True
 
     return secret_found
@@ -38,9 +37,14 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
 
-    print(args.files)
+    # This needs to be a list comprehension as we want to test all files.
+    # Otherwise any() will lazily stop on the first hit.
+    has_secrets = [has_secret(f) for f in args.files]
+    if any(has_secrets):
+        print('Remove secrets or add a comment with "not-a-secret" where applicable.')
+        return 1
 
-    return int(any(has_secret(f) for f in args.files))
+    return 0
 
 
 if __name__ == '__main__':

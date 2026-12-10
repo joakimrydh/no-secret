@@ -3,4 +3,5 @@
   description: Search all files for secrets and passwords
   entry: no-secret
   language: python
-  types: [python]
+  types: [file]
+  files: \.(c|cpp|ino|py)$
