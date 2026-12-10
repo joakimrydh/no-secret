@@ -55,8 +55,8 @@ Remove secrets or add a comment with "not-a-secret" where applicable.
 
 ## This is not a secret!
 
-If the script finds something that you know is not a secret, end the line with a comment
-containing `not-a-secret`.
+If the hook finds something that you know is not a secret, end the offending  line with
+a comment containing `not-a-secret`.
 
 > Note: There is intentionally no way to disable the secrets check for a whole file as
 that would defeat the purpose of the hook.
@@ -65,5 +65,5 @@ that would defeat the purpose of the hook.
 
 It might be slow on large files, re-write in a quicker language.
 
-Currently files with endings `.c`, `.cpp`, `.ino` and `.py` are searced. More to come as
+Currently files with endings `.c`, `.cpp`, `.ino` and `.py` are searched. More to come as
 the need arrises.
